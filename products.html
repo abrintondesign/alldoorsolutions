@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="All Door Solutions — commercial doors, residential doors, industrial doors, frames, hardware and building materials for contractors across Southern Ontario." />
+  <title>Products | All Door Solutions</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── PRODUCTS PAGE STYLES ─────────────────────────────── */
+
+    .products-hero {
+      background: var(--charcoal);
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .products-hero::before {
+      content: 'PRODUCTS';
+      position: absolute;
+      right: -20px;
+      bottom: -40px;
+      font-family: var(--font-display);
+      font-size: 220px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .products-hero::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .products-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+
+    .products-hero h1 { color: var(--white); }
+    .products-hero .body-lg { color: rgba(255,255,255,0.7); margin-top: 20px; }
+
+    .products-hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-self: center;
+    }
+
+    .products-hero-stat {
+      background: var(--charcoal-mid);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+    }
+
+    .products-hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .products-hero-stat-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      margin-top: 4px;
+    }
+
+    /* Filter nav */
+    .products-filter-bar {
+      background: var(--off-white);
+      border-bottom: 1px solid var(--steel-pale);
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 50;
+    }
+
+    .products-filter-inner {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .products-filter-inner::-webkit-scrollbar { display: none; }
+
+    .filter-tab {
+      flex-shrink: 0;
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel);
+      padding: 18px 28px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .filter-tab:hover { color: var(--charcoal); border-color: var(--steel-pale); }
+    .filter-tab.active { color: var(--charcoal); border-color: var(--accent); }
+
+    /* Product sections */
+    .product-section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--steel-pale);
+    }
+
+    .product-section:nth-child(even) {
+      background: var(--off-white);
+    }
+
+    .product-section-inner {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .product-section-label-wrap {
+      position: sticky;
+      top: calc(var(--nav-h) + 60px);
+    }
+
+    .product-section-num {
+      font-family: var(--font-display);
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--steel-pale);
+      margin-bottom: -12px;
+    }
+
+    .product-section-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+
+    .product-section-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--steel);
+      margin-bottom: 28px;
+    }
+
+    .product-items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .product-item {
+      background: var(--white);
+      border: 1px solid transparent;
+      padding: 32px;
+      transition: all 0.25s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-section:nth-child(even) .product-item {
+      background: var(--white);
+    }
+
+    .product-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .product-item:hover::before { width: 100%; }
+
+    .product-item:hover {
+      border-color: var(--steel-pale);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+
+    .product-item-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .product-item-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .product-item-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--steel);
+      margin-bottom: 20px;
+    }
+
+    .product-item-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .spec-tag {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal-light);
+      background: var(--warm-white);
+      border: 1px solid var(--steel-pale);
+      padding: 4px 10px;
+    }
+
+    .product-item-link {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: letter-spacing 0.2s;
+    }
+
+    .product-item:hover .product-item-link {
+      letter-spacing: 0.18em;
+    }
+
+    /* CTA Banner */
+    .products-cta-banner {
+      background: var(--charcoal);
+      padding: 80px 0;
+    }
+
+    .products-cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .products-cta-text h2 {
+      color: var(--white);
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .products-cta-text p {
+      color: var(--steel-light);
+      font-size: 16px;
+      max-width: 440px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .products-hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .product-section-inner { grid-template-columns: 1fr; gap: 40px; }
+      .product-section-label-wrap { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .products-hero { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 48px; }
+      .product-items-grid { grid-template-columns: 1fr; }
+      .products-cta-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────── -->
+  <nav class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-main">All <span>Door</span> Solutions</span>
+        <span class="nav-logo-sub">Building Supply Distributor</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="nav-cta">Request a Quote</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html">Request a Quote</a>
+  </div>
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="products-hero">
+    <div class="container">
+      <div class="products-hero-inner">
+        <div>
+          <div class="label label--light">Our Product Range</div>
+          <h1 class="heading-lg fade-up" style="color: var(--white);">Everything a<br />Project Needs.</h1>
+          <p class="body-lg fade-up fade-up--d1">Six major categories, hundreds of products, one supplier. All Door Solutions is your single-source building supply partner for projects of every scale.</p>
+        </div>
+        <div class="products-hero-aside fade-up fade-up--d2">
+          <div class="products-hero-stat">
+            <div class="products-hero-stat-num">6</div>
+            <div class="products-hero-stat-label">Product Categories</div>
+          </div>
+          <div class="products-hero-stat">
+            <div class="products-hero-stat-num">24hr</div>
+            <div class="products-hero-stat-label">Quote Turnaround</div>
+          </div>
+          <div class="products-hero-stat">
+            <div class="products-hero-stat-num">100%</div>
+            <div class="products-hero-stat-label">Contractor-Ready Supply</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FILTER BAR ─────────────────────────────────────── -->
+  <div class="products-filter-bar">
+    <div class="container">
+      <div class="products-filter-inner">
+        <a href="#commercial" class="filter-tab active">Commercial Doors</a>
+        <a href="#residential" class="filter-tab">Residential Doors</a>
+        <a href="#industrial" class="filter-tab">Industrial Doors</a>
+        <a href="#frames" class="filter-tab">Frames & Bucks</a>
+        <a href="#hardware" class="filter-tab">Hardware</a>
+        <a href="#materials" class="filter-tab">Building Materials</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMMERCIAL DOORS ───────────────────────────────── -->
+  <section class="product-section" id="commercial">
+    <div class="container">
+      <div class="product-section-inner">
+        <div class="product-section-label-wrap">
+          <div class="product-section-num">01</div>
+          <div class="product-section-title">Commercial Doors</div>
+          <p class="product-section-desc">Purpose-built for demanding commercial environments. Engineered for high-traffic applications, compliance requirements and long-term performance.</p>
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request Pricing</a>
+        </div>
+        <div class="product-items-grid">
+          <div class="product-item">
+            <div class="product-item-icon">🚪</div>
+            <div class="product-item-name">Hollow Metal Doors</div>
+            <p class="product-item-desc">Heavy-duty steel construction for commercial interiors and exteriors. Available in standard and custom sizes.</p>
+            <div class="product-item-specs"><span class="spec-tag">16GA / 18GA</span><span class="spec-tag">Fire-Rated</span><span class="spec-tag">Custom Sizes</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🏢</div>
+            <div class="product-item-name">Aluminum Storefront Doors</div>
+            <p class="product-item-desc">Commercial aluminum framing systems for retail, office and institutional entrances.</p>
+            <div class="product-item-specs"><span class="spec-tag">Anodized</span><span class="spec-tag">Powder Coat</span><span class="spec-tag">Thermal Break</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🔥</div>
+            <div class="product-item-name">Fire-Rated Doors</div>
+            <p class="product-item-desc">UL-listed fire doors with 20, 45, 60, and 90-minute ratings. Labelled and certified for code compliance.</p>
+            <div class="product-item-specs"><span class="spec-tag">UL Listed</span><span class="spec-tag">20–90 Min</span><span class="spec-tag">Labelled</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">♿</div>
+            <div class="product-item-name">Automatic Door Systems</div>
+            <p class="product-item-desc">Accessible automatic operators for commercial entries. Low-energy and full-energy systems available.</p>
+            <div class="product-item-specs"><span class="spec-tag">AODA Compliant</span><span class="spec-tag">Sliding</span><span class="spec-tag">Swinging</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESIDENTIAL DOORS ──────────────────────────────── -->
+  <section class="product-section" id="residential">
+    <div class="container">
+      <div class="product-section-inner">
+        <div class="product-section-label-wrap">
+          <div class="product-section-num">02</div>
+          <div class="product-section-title">Residential Doors</div>
+          <p class="product-section-desc">Entry, interior and patio door solutions for builders, renovators and homeowners across Southern Ontario.</p>
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request Pricing</a>
+        </div>
+        <div class="product-items-grid">
+          <div class="product-item">
+            <div class="product-item-icon">🏠</div>
+            <div class="product-item-name">Exterior Entry Doors</div>
+            <p class="product-item-desc">Steel and fibreglass exterior doors with energy-efficient cores. Full-lite, half-lite and panel configurations.</p>
+            <div class="product-item-specs"><span class="spec-tag">Steel</span><span class="spec-tag">Fibreglass</span><span class="spec-tag">Energy Star</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🪵</div>
+            <div class="product-item-name">Interior Passage Doors</div>
+            <p class="product-item-desc">Hollow core and solid core interior doors for residential construction. Standard 2/0 to 3/0 widths.</p>
+            <div class="product-item-specs"><span class="spec-tag">Hollow Core</span><span class="spec-tag">Solid Core</span><span class="spec-tag">Pre-hung</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🪟</div>
+            <div class="product-item-name">Patio & Sliding Doors</div>
+            <p class="product-item-desc">Vinyl and aluminum sliding patio door systems with multi-point locking and Low-E glass options.</p>
+            <div class="product-item-specs"><span class="spec-tag">Vinyl</span><span class="spec-tag">Aluminum</span><span class="spec-tag">Low-E Glass</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🚗</div>
+            <div class="product-item-name">Garage Doors</div>
+            <p class="product-item-desc">Sectional steel and carriage-style garage doors for residential builds. Single and double configurations.</p>
+            <div class="product-item-specs"><span class="spec-tag">Steel Insulated</span><span class="spec-tag">Carriage Style</span><span class="spec-tag">Custom Widths</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INDUSTRIAL DOORS ───────────────────────────────── -->
+  <section class="product-section" id="industrial">
+    <div class="container">
+      <div class="product-section-inner">
+        <div class="product-section-label-wrap">
+          <div class="product-section-num">03</div>
+          <div class="product-section-title">Industrial Doors</div>
+          <p class="product-section-desc">High-performance door systems for warehouses, loading docks, manufacturing facilities and cold storage.</p>
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request Pricing</a>
+        </div>
+        <div class="product-items-grid">
+          <div class="product-item">
+            <div class="product-item-icon">🏭</div>
+            <div class="product-item-name">Sectional Overhead Doors</div>
+            <p class="product-item-desc">Heavy-gauge insulated sectional overhead doors for industrial bays and loading docks.</p>
+            <div class="product-item-specs"><span class="spec-tag">R-Value Insulated</span><span class="spec-tag">High-Cycle</span><span class="spec-tag">Wind Load</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">⚡</div>
+            <div class="product-item-name">High-Speed Roll Doors</div>
+            <p class="product-item-desc">Fast-acting fabric roll-up doors for high-traffic industrial interiors. Up to 100+ cycles per day.</p>
+            <div class="product-item-specs"><span class="spec-tag">High Cycle</span><span class="spec-tag">Fabric / Steel</span><span class="spec-tag">Auto-Reset</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">❄️</div>
+            <div class="product-item-name">Cold Storage Doors</div>
+            <p class="product-item-desc">Insulated cold room doors for walk-in coolers, freezers and pharmaceutical environments.</p>
+            <div class="product-item-specs"><span class="spec-tag">Blast Freezer</span><span class="spec-tag">Anti-Condensation</span><span class="spec-tag">HACCP Ready</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🛡️</div>
+            <div class="product-item-name">Fire Shutters & Rolling Steel</div>
+            <p class="product-item-desc">Coiling steel fire doors and grilles for rated openings in industrial and commercial occupancies.</p>
+            <div class="product-item-specs"><span class="spec-tag">UL Rated</span><span class="spec-tag">Fusible Link</span><span class="spec-tag">Motor-Operated</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FRAMES ─────────────────────────────────────────── -->
+  <section class="product-section" id="frames">
+    <div class="container">
+      <div class="product-section-inner">
+        <div class="product-section-label-wrap">
+          <div class="product-section-num">04</div>
+          <div class="product-section-title">Frames & Bucks</div>
+          <p class="product-section-desc">Steel and wood door frames engineered to spec. Supplied knocked-down or welded to match your install requirements.</p>
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request Pricing</a>
+        </div>
+        <div class="product-items-grid">
+          <div class="product-item">
+            <div class="product-item-icon">📐</div>
+            <div class="product-item-name">Hollow Metal Frames</div>
+            <p class="product-item-desc">18GA and 16GA cold-rolled steel frames for commercial and institutional applications. KD and welded.</p>
+            <div class="product-item-specs"><span class="spec-tag">KD Frames</span><span class="spec-tag">Welded</span><span class="spec-tag">Custom Profile</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🏗️</div>
+            <div class="product-item-name">Masonry Frames</div>
+            <p class="product-item-desc">Frames designed for masonry and CMU wall applications. Anchored and welded configurations.</p>
+            <div class="product-item-specs"><span class="spec-tag">Masonry Anchor</span><span class="spec-tag">Grout Guard</span><span class="spec-tag">CMU</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🪵</div>
+            <div class="product-item-name">Wood Bucks & Rough Frames</div>
+            <p class="product-item-desc">Dimensional lumber bucks and rough opening frames for residential construction.</p>
+            <div class="product-item-specs"><span class="spec-tag">Pressure Treated</span><span class="spec-tag">LVL Headers</span><span class="spec-tag">Rough Opening</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🔩</div>
+            <div class="product-item-name">Borrowed Light Frames</div>
+            <p class="product-item-desc">Sidelite and transom frames for commercial interior glazing assemblies and storefront systems.</p>
+            <div class="product-item-specs"><span class="spec-tag">Sidelite</span><span class="spec-tag">Transom</span><span class="spec-tag">Glazing Ready</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HARDWARE ───────────────────────────────────────── -->
+  <section class="product-section" id="hardware">
+    <div class="container">
+      <div class="product-section-inner">
+        <div class="product-section-label-wrap">
+          <div class="product-section-num">05</div>
+          <div class="product-section-title">Door Hardware</div>
+          <p class="product-section-desc">Commercial-grade hardware from trusted North American manufacturers. Specified and supplied to match your openings.</p>
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request Pricing</a>
+        </div>
+        <div class="product-items-grid">
+          <div class="product-item">
+            <div class="product-item-icon">🔒</div>
+            <div class="product-item-name">Locksets & Cylindrical Hardware</div>
+            <p class="product-item-desc">Passage, privacy, entrance and storeroom functions. Commercial-grade cylindrical and mortise locksets.</p>
+            <div class="product-item-specs"><span class="spec-tag">Grade 1</span><span class="spec-tag">ANSI / BHMA</span><span class="spec-tag">Keyed Systems</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🚪</div>
+            <div class="product-item-name">Door Closers</div>
+            <p class="product-item-desc">Surface-mounted, concealed and overhead closers for commercial and institutional openings.</p>
+            <div class="product-item-specs"><span class="spec-tag">ANSI Grade 1</span><span class="spec-tag">Hold-Open</span><span class="spec-tag">Delayed Action</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🚨</div>
+            <div class="product-item-name">Panic & Exit Hardware</div>
+            <p class="product-item-desc">Rim, vertical rod and mortise exit devices for egress compliance in commercial buildings.</p>
+            <div class="product-item-specs"><span class="spec-tag">UL Listed</span><span class="spec-tag">Rim Device</span><span class="spec-tag">Vertical Rod</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">⚙️</div>
+            <div class="product-item-name">Hinges & Pivots</div>
+            <p class="product-item-desc">Full mortise, half mortise and surface-applied hinges. Continuous gear hinges for heavy commercial applications.</p>
+            <div class="product-item-specs"><span class="spec-tag">NRP</span><span class="spec-tag">Heavy Weight</span><span class="spec-tag">Continuous Hinge</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BUILDING MATERIALS ─────────────────────────────── -->
+  <section class="product-section" id="materials">
+    <div class="container">
+      <div class="product-section-inner">
+        <div class="product-section-label-wrap">
+          <div class="product-section-num">06</div>
+          <div class="product-section-title">Building Materials</div>
+          <p class="product-section-desc">Structural and finish building materials to complete your project scope from rough to ready.</p>
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request Pricing</a>
+        </div>
+        <div class="product-items-grid">
+          <div class="product-item">
+            <div class="product-item-icon">🧱</div>
+            <div class="product-item-name">Steel Studs & Track</div>
+            <p class="product-item-desc">Light gauge steel framing for interior non-load-bearing and exterior curtain wall assemblies.</p>
+            <div class="product-item-specs"><span class="spec-tag">20GA / 25GA</span><span class="spec-tag">Drywall Track</span><span class="spec-tag">Bridging</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🛡️</div>
+            <div class="product-item-name">Weather Stripping & Seals</div>
+            <p class="product-item-desc">Door perimeter seals, thresholds, sweeps and astragals for commercial and residential applications.</p>
+            <div class="product-item-specs"><span class="spec-tag">Acoustic</span><span class="spec-tag">Fire Rated</span><span class="spec-tag">Weatherproof</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">🔧</div>
+            <div class="product-item-name">Caulking & Sealants</div>
+            <p class="product-item-desc">Construction sealants for structural glazing, perimeter sealing and movement joints.</p>
+            <div class="product-item-specs"><span class="spec-tag">Silicone</span><span class="spec-tag">Polyurethane</span><span class="spec-tag">Fire-Stop</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+          <div class="product-item">
+            <div class="product-item-icon">📦</div>
+            <div class="product-item-name">Rough Opening Materials</div>
+            <p class="product-item-desc">Shims, fasteners, anchors and rough opening components for door and window installations.</p>
+            <div class="product-item-specs"><span class="spec-tag">Masonry Anchors</span><span class="spec-tag">Shim Stock</span><span class="spec-tag">Install Hardware</span></div>
+            <a href="quote.html" class="product-item-link">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA BANNER ─────────────────────────────────────── -->
+  <div class="products-cta-banner">
+    <div class="container products-cta-inner">
+      <div class="products-cta-text">
+        <h2 class="heading-md" style="color: var(--white);">Need Custom Specs or Volume Pricing?</h2>
+        <p>Our team works directly from your drawings and specifications. Get a detailed quote within 24 hours.</p>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="quote.html" class="btn btn-primary btn-arrow">Request a Quote</a>
+        <a href="contact.html" class="btn btn-outline">Contact Our Team</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">All <span>Door</span> Solutions</div>
+          <div class="footer-brand-sub">Building Supply Distributor</div>
+          <p>Southern Ontario's leading distributor of commercial, industrial and residential building supplies. Serving contractors, builders and construction companies across the region.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="quote.html">Request a Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Products</div>
+          <ul class="footer-links">
+            <li><a href="#commercial">Commercial Doors</a></li>
+            <li><a href="#residential">Residential Doors</a></li>
+            <li><a href="#industrial">Industrial Doors</a></li>
+            <li><a href="#frames">Frames & Bucks</a></li>
+            <li><a href="#hardware">Door Hardware</a></li>
+            <li><a href="#materials">Building Materials</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <div class="footer-contact-item"><span class="icon">📞</span><a href="tel:+19051234567">(905) 123-4567</a></div>
+          <div class="footer-contact-item"><span class="icon">✉</span><a href="mailto:info@alldoorsolutions.ca">info@alldoorsolutions.ca</a></div>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>123 Industrial Pkwy<br />Burlington, ON L7L 0A0</span></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon–Fri: 7:30am – 5:00pm</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 All Door Solutions. All rights reserved. Serving Southern Ontario.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    // Filter tabs active state
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const sections = ['commercial','residential','industrial','frames','hardware','materials'];
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < 200) current = id;
+      });
+      filterTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>

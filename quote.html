@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Request a quote from All Door Solutions — building supply pricing for commercial, industrial and residential projects across Southern Ontario." />
+  <title>Request a Quote | All Door Solutions</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── QUOTE PAGE STYLES ─────────────────────────────── */
+
+    .quote-hero {
+      background: var(--charcoal);
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-hero::before {
+      content: 'QUOTE';
+      position: absolute;
+      right: -10px;
+      bottom: -50px;
+      font-family: var(--font-display);
+      font-size: 260px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.025);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .quote-hero::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .quote-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .quote-hero h1 { color: var(--white); margin-bottom: 20px; }
+    .quote-hero .body-lg { color: rgba(255,255,255,0.72); margin-bottom: 0; }
+
+    .quote-hero-points {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quote-hero-point {
+      background: var(--charcoal-mid);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .quote-hero-point-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .quote-hero-point-text {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .quote-hero-point-sub {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--steel-light);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Main quote section */
+    .quote-main {
+      padding: var(--section-pad) 0;
+      background: var(--off-white);
+    }
+
+    .quote-main-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Form */
+    .quote-form-wrap {}
+
+    .quote-form-section {
+      margin-bottom: 48px;
+    }
+
+    .quote-form-section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--steel-pale);
+    }
+
+    .quote-form-section-num {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .quote-form-section-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+    }
+
+    .quote-form-section-sub {
+      font-size: 13px;
+      color: var(--steel);
+      margin-top: 2px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      background: var(--white);
+    }
+
+    .quote-products-area {
+      background: var(--white);
+      border: 1px solid var(--steel-pale);
+      padding: 28px;
+      position: relative;
+    }
+
+    .quote-products-area label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--steel);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .product-checkboxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-item span {
+      font-size: 14px;
+      color: var(--charcoal);
+      line-height: 1.4;
+    }
+
+    .quote-submit-area {
+      background: var(--white);
+      padding: 40px 48px;
+      border: 1px solid var(--steel-pale);
+    }
+
+    .quote-submit-area h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .quote-submit-area p {
+      font-size: 14px;
+      color: var(--steel);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .quote-submit-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .quote-submit-note {
+      font-size: 13px;
+      color: var(--steel);
+      line-height: 1.5;
+    }
+
+    /* Sidebar */
+    .quote-sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-block {
+      padding: 32px 28px;
+    }
+
+    .sidebar-block--dark { background: var(--charcoal); }
+    .sidebar-block--accent { background: var(--accent); }
+    .sidebar-block--light { background: var(--white); border: 1px solid var(--steel-pale); }
+
+    .sidebar-block-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-block--dark .sidebar-block-title { color: var(--steel-light); }
+    .sidebar-block--accent .sidebar-block-title { color: rgba(255,255,255,0.8); }
+    .sidebar-block--light .sidebar-block-title { color: var(--steel); }
+
+    .sidebar-contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .sidebar-contact-item:last-child { margin-bottom: 0; }
+
+    .sidebar-contact-item .icon {
+      font-size: 14px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-contact-item a, .sidebar-contact-item span {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--steel-light);
+      transition: color 0.2s;
+    }
+
+    .sidebar-contact-item a:hover { color: var(--accent); }
+
+    .sidebar-process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .sidebar-step-num {
+      width: 24px;
+      height: 24px;
+      background: var(--accent-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .sidebar-step-text {}
+
+    .sidebar-step-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+      margin-bottom: 2px;
+    }
+
+    .sidebar-step-desc {
+      font-size: 13px;
+      color: var(--steel);
+      line-height: 1.55;
+    }
+
+    .sidebar-block--accent p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-block--accent .btn {
+      width: 100%;
+      justify-content: center;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 12px;
+    }
+
+    .sidebar-block--accent .btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Success state */
+    .quote-success {
+      display: none;
+      background: var(--white);
+      border: 2px solid #4CAF50;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .quote-success-icon { font-size: 48px; margin-bottom: 16px; }
+    .quote-success h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+    }
+    .quote-success p {
+      font-size: 15px;
+      color: var(--steel);
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .quote-main-layout { grid-template-columns: 1fr; }
+      .quote-sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+      .sidebar-block { flex: 1; min-width: 240px; }
+    }
+
+    @media (max-width: 768px) {
+      .quote-hero { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 60px; }
+      .quote-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .product-checkboxes { grid-template-columns: 1fr; }
+      .quote-submit-area { padding: 28px 24px; }
+      .sidebar-block { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────── -->
+  <nav class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-main">All <span>Door</span> Solutions</span>
+        <span class="nav-logo-sub">Building Supply Distributor</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="nav-cta active">Request a Quote</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html">Request a Quote</a>
+  </div>
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="quote-hero">
+    <div class="container">
+      <div class="quote-hero-inner">
+        <div>
+          <div class="label label--light fade-up">Get Accurate Pricing</div>
+          <h1 class="heading-lg fade-up fade-up--d1">Request Your<br />Project Quote.</h1>
+          <p class="body-lg fade-up fade-up--d2">Complete the form with your project details and product requirements. We'll respond with accurate pricing and availability within one business day.</p>
+        </div>
+        <div class="quote-hero-points fade-up fade-up--d2">
+          <div class="quote-hero-point">
+            <div class="quote-hero-point-icon">⚡</div>
+            <div>
+              <div class="quote-hero-point-text">24-Hour Response
+                <span class="quote-hero-point-sub">Quotes returned the next business day</span>
+              </div>
+            </div>
+          </div>
+          <div class="quote-hero-point">
+            <div class="quote-hero-point-icon">📐</div>
+            <div>
+              <div class="quote-hero-point-text">Spec-Accurate Pricing
+                <span class="quote-hero-point-sub">Matched to your exact project requirements</span>
+              </div>
+            </div>
+          </div>
+          <div class="quote-hero-point">
+            <div class="quote-hero-point-icon">🏗️</div>
+            <div>
+              <div class="quote-hero-point-text">Any Project Scale
+                <span class="quote-hero-point-sub">Single units to full commercial builds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUOTE FORM ─────────────────────────────────────── -->
+  <section class="quote-main">
+    <div class="container">
+      <div class="quote-main-layout">
+
+        <!-- Form -->
+        <div>
+          <form id="quoteForm" novalidate>
+
+            <!-- Section 1: Contact Info -->
+            <div class="quote-form-section">
+              <div class="quote-form-section-header">
+                <div class="quote-form-section-num">1</div>
+                <div>
+                  <div class="quote-form-section-title">Your Information</div>
+                  <div class="quote-form-section-sub">Tell us who we're quoting</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="q-name">Full Name *</label>
+                  <input type="text" id="q-name" name="name" class="form-input" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="q-company">Company Name *</label>
+                  <input type="text" id="q-company" name="company" class="form-input" placeholder="Your company" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="q-email">Email Address *</label>
+                  <input type="email" id="q-email" name="email" class="form-input" placeholder="you@company.com" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="q-phone">Phone Number *</label>
+                  <input type="tel" id="q-phone" name="phone" class="form-input" placeholder="(905) 000-0000" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Project Details -->
+            <div class="quote-form-section">
+              <div class="quote-form-section-header">
+                <div class="quote-form-section-num">2</div>
+                <div>
+                  <div class="quote-form-section-title">Project Details</div>
+                  <div class="quote-form-section-sub">Help us understand your build</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="q-location">Project Location *</label>
+                  <input type="text" id="q-location" name="location" class="form-input" placeholder="City or municipality in Ontario" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="q-type">Project Type *</label>
+                  <div class="form-select-wrap">
+                    <select id="q-type" name="type" class="form-select" required>
+                      <option value="">Select project type...</option>
+                      <optgroup label="Commercial">
+                        <option>Commercial New Build</option>
+                        <option>Commercial Renovation / Retrofit</option>
+                        <option>Office or Institutional</option>
+                        <option>Retail / Mixed Use</option>
+                        <option>Multi-Unit Residential (Commercial)</option>
+                      </optgroup>
+                      <optgroup label="Industrial">
+                        <option>Industrial / Warehouse</option>
+                        <option>Manufacturing Facility</option>
+                        <option>Cold Storage / Food Processing</option>
+                        <option>Loading Dock / Distribution</option>
+                      </optgroup>
+                      <optgroup label="Residential">
+                        <option>Residential New Build</option>
+                        <option>Residential Renovation</option>
+                        <option>Low-Rise Multi-Unit Residential</option>
+                      </optgroup>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="q-timeline">Required Timeline *</label>
+                  <div class="form-select-wrap">
+                    <select id="q-timeline" name="timeline" class="form-select" required>
+                      <option value="">When do you need product?</option>
+                      <option>Within 1 Week</option>
+                      <option>Within 2–3 Weeks</option>
+                      <option>Within 1 Month</option>
+                      <option>1–3 Months</option>
+                      <option>3+ Months (Planning Phase)</option>
+                      <option>Flexible / No Rush</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="q-delivery">Fulfillment Preference</label>
+                  <div class="form-select-wrap">
+                    <select id="q-delivery" name="delivery" class="form-select">
+                      <option value="">Select preference...</option>
+                      <option>Delivery to Jobsite</option>
+                      <option>Will-Call Pickup (Burlington)</option>
+                      <option>Not Sure Yet</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Products -->
+            <div class="quote-form-section">
+              <div class="quote-form-section-header">
+                <div class="quote-form-section-num">3</div>
+                <div>
+                  <div class="quote-form-section-title">Products Needed</div>
+                  <div class="quote-form-section-sub">Select all product categories that apply</div>
+                </div>
+              </div>
+              <div class="quote-products-area">
+                <label>Product Categories (select all that apply)</label>
+                <div class="product-checkboxes">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="products" value="commercial-doors" />
+                    <span>🏢 Commercial Doors</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="products" value="residential-doors" />
+                    <span>🏠 Residential Doors</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="products" value="industrial-doors" />
+                    <span>🏭 Industrial Doors</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="products" value="frames" />
+                    <span>📐 Frames & Bucks</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="products" value="hardware" />
+                    <span>🔒 Door Hardware</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="products" value="materials" />
+                    <span>🧱 Building Materials</span>
+                  </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="q-products-detail">Product Specifications / Details</label>
+                  <textarea id="q-products-detail" name="products_detail" class="form-textarea" style="min-height: 100px;" placeholder="List specific products, sizes, quantities, fire ratings, finishes or any other specs. The more detail, the more accurate your quote."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 4: Message -->
+            <div class="quote-form-section">
+              <div class="quote-form-section-header">
+                <div class="quote-form-section-num">4</div>
+                <div>
+                  <div class="quote-form-section-title">Additional Information</div>
+                  <div class="quote-form-section-sub">Anything else we should know</div>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="q-message">Additional Notes or Context</label>
+                <textarea id="q-message" name="message" class="form-textarea" style="min-height: 120px;" placeholder="Drawings available? Special access requirements? Budget parameters? Let us know anything that will help us prepare an accurate quote."></textarea>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="quote-submit-area">
+              <h3>Ready to Submit?</h3>
+              <p>Once submitted, a member of our team will review your request and respond with detailed pricing and availability within one business day.</p>
+              <div class="quote-submit-row">
+                <button type="submit" class="btn btn-primary btn-arrow">Submit Quote Request</button>
+                <p class="quote-submit-note">Response within<br />1 business day.</p>
+              </div>
+            </div>
+
+          </form>
+
+          <div class="quote-success" id="quoteSuccess">
+            <div class="quote-success-icon">✅</div>
+            <h3>Quote Request Submitted</h3>
+            <p>Thank you. A member of the All Door Solutions team will review your project details and respond with pricing within one business day. Check your email for a confirmation.</p>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="quote-sidebar">
+          <div class="sidebar-block sidebar-block--dark">
+            <div class="sidebar-block-title">Prefer to Talk Directly?</div>
+            <div class="sidebar-contact-item">
+              <span class="icon">📞</span>
+              <a href="tel:+19051234567">(905) 123-4567</a>
+            </div>
+            <div class="sidebar-contact-item">
+              <span class="icon">✉</span>
+              <a href="mailto:quotes@alldoorsolutions.ca">quotes@alldoorsolutions.ca</a>
+            </div>
+            <div class="sidebar-contact-item">
+              <span class="icon">🕐</span>
+              <span>Mon–Fri: 7:30am – 5:00pm<br />Sat: 8:00am – 12:00pm</span>
+            </div>
+          </div>
+
+          <div class="sidebar-block sidebar-block--light">
+            <div class="sidebar-block-title">What Happens Next</div>
+            <div class="sidebar-process-steps">
+              <div class="sidebar-step">
+                <div class="sidebar-step-num">1</div>
+                <div class="sidebar-step-text">
+                  <div class="sidebar-step-title">We Review Your Request</div>
+                  <p class="sidebar-step-desc">A product specialist reviews your specs and project details.</p>
+                </div>
+              </div>
+              <div class="sidebar-step">
+                <div class="sidebar-step-num">2</div>
+                <div class="sidebar-step-text">
+                  <div class="sidebar-step-title">Quote Prepared</div>
+                  <p class="sidebar-step-desc">Detailed pricing and availability prepared within 24 hours.</p>
+                </div>
+              </div>
+              <div class="sidebar-step">
+                <div class="sidebar-step-num">3</div>
+                <div class="sidebar-step-text">
+                  <div class="sidebar-step-title">We Follow Up</div>
+                  <p class="sidebar-step-desc">Quote delivered by email with options to discuss further.</p>
+                </div>
+              </div>
+              <div class="sidebar-step">
+                <div class="sidebar-step-num">4</div>
+                <div class="sidebar-step-text">
+                  <div class="sidebar-step-title">Order Confirmed</div>
+                  <p class="sidebar-step-desc">Approve the quote and we schedule supply to your timeline.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-block sidebar-block--accent">
+            <div class="sidebar-block-title">Have Drawings?</div>
+            <p>If you have architectural drawings or door schedules, email them directly to us and we'll quote from spec.</p>
+            <a href="mailto:quotes@alldoorsolutions.ca" class="btn">Send Drawings →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">All <span>Door</span> Solutions</div>
+          <div class="footer-brand-sub">Building Supply Distributor</div>
+          <p>Southern Ontario's leading distributor of commercial, industrial and residential building supplies. Serving contractors, builders and construction companies across the region.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="quote.html">Request a Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Products</div>
+          <ul class="footer-links">
+            <li><a href="products.html#commercial">Commercial Doors</a></li>
+            <li><a href="products.html#residential">Residential Doors</a></li>
+            <li><a href="products.html#industrial">Industrial Doors</a></li>
+            <li><a href="products.html#frames">Frames & Bucks</a></li>
+            <li><a href="products.html#hardware">Door Hardware</a></li>
+            <li><a href="products.html#materials">Building Materials</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <div class="footer-contact-item"><span class="icon">📞</span><a href="tel:+19051234567">(905) 123-4567</a></div>
+          <div class="footer-contact-item"><span class="icon">✉</span><a href="mailto:info@alldoorsolutions.ca">info@alldoorsolutions.ca</a></div>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>123 Industrial Pkwy<br />Burlington, ON L7L 0A0</span></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon–Fri: 7:30am – 5:00pm</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 All Door Solutions. All rights reserved. Serving Southern Ontario.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('quoteSuccess').style.display = 'block';
+      window.scrollTo({ top: document.getElementById('quoteSuccess').offsetTop - 120, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

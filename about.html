@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About All Door Solutions — a trusted building supply distributor serving contractors, builders and construction companies across Southern Ontario for over 25 years." />
+  <title>About | All Door Solutions</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── ABOUT PAGE STYLES ─────────────────────────────── */
+
+    .about-hero {
+      background: var(--charcoal);
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::before {
+      content: 'ABOUT';
+      position: absolute;
+      right: -10px;
+      bottom: -50px;
+      font-family: var(--font-display);
+      font-size: 240px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.025);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .about-hero::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .about-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .about-hero h1 { color: var(--white); margin-bottom: 24px; }
+    .about-hero .body-lg { color: rgba(255,255,255,0.72); max-width: 600px; }
+
+    /* Overview */
+    .about-overview {
+      padding: var(--section-pad) 0;
+    }
+
+    .about-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .about-overview-image {
+      position: relative;
+    }
+
+    .about-overview-image-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .about-overview-image-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 180px;
+      height: 180px;
+      background: var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .about-overview-image-accent-num {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .about-overview-image-accent-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-top: 4px;
+    }
+
+    .about-overview-text h2 { margin-bottom: 20px; }
+    .about-overview-text p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #4A4A4E;
+      margin-bottom: 20px;
+    }
+
+    /* Supply section */
+    .about-supply {
+      background: var(--off-white);
+      padding: var(--section-pad) 0;
+    }
+
+    .about-supply-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-supply-left h2 { margin-bottom: 20px; }
+    .about-supply-left p { font-size: 15px; color: var(--steel); line-height: 1.7; }
+
+    .about-supply-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .supply-cat {
+      background: var(--white);
+      padding: 32px 28px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .supply-cat:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .supply-cat-icon { font-size: 28px; margin-bottom: 12px; }
+    .supply-cat-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .supply-cat-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--steel);
+    }
+
+    /* Who we serve */
+    .about-serve {
+      padding: var(--section-pad) 0;
+    }
+
+    .about-serve-header {
+      max-width: 640px;
+      margin-bottom: 64px;
+    }
+
+    .about-serve-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .serve-card {
+      background: var(--charcoal);
+      padding: 48px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+
+    .serve-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease-out);
+      transform-origin: left;
+    }
+
+    .serve-card:hover { background: var(--charcoal-mid); }
+    .serve-card:hover::after { transform: scaleX(1); }
+
+    .serve-card-icon { font-size: 32px; margin-bottom: 20px; }
+    .serve-card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .serve-card-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--steel-light);
+    }
+
+    /* Contractor service */
+    .about-contractor {
+      background: var(--warm-white);
+      padding: var(--section-pad) 0;
+    }
+
+    .about-contractor-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-contractor h2 { margin-bottom: 20px; }
+    .about-contractor p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #4A4A4E;
+      margin-bottom: 16px;
+    }
+
+    .contractor-commitments {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .commitment-item {
+      background: var(--white);
+      padding: 24px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .commitment-item:hover { border-color: var(--accent); }
+
+    .commitment-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+    }
+
+    .commitment-text h4 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .commitment-text p {
+      font-size: 14px;
+      color: var(--steel);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Values */
+    .about-values {
+      background: var(--charcoal);
+      padding: var(--section-pad) 0;
+    }
+
+    .about-values-header {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 64px;
+    }
+
+    .about-values-header h2 { color: var(--white); margin-bottom: 16px; }
+    .about-values-header p { color: var(--steel-light); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .value-item {
+      background: var(--charcoal-mid);
+      padding: 48px 36px;
+      text-align: center;
+      transition: background 0.25s;
+    }
+
+    .value-item:hover { background: var(--charcoal-light); }
+
+    .value-item-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .value-item h4 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .value-item p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--steel-light);
+    }
+
+    /* CTA */
+    .about-cta {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+
+    .about-cta-inner {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .about-cta h2 { margin-bottom: 20px; }
+    .about-cta p { font-size: 17px; color: var(--steel); margin-bottom: 40px; line-height: 1.7; }
+    .about-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .about-overview-grid { grid-template-columns: 1fr; gap: 60px; }
+      .about-supply-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-supply-categories { grid-template-columns: repeat(2, 1fr); }
+      .about-serve-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-contractor-inner { grid-template-columns: 1fr; gap: 48px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 60px; }
+      .about-overview-image-accent { display: none; }
+      .about-supply-categories { grid-template-columns: 1fr; }
+      .about-serve-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────── -->
+  <nav class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-main">All <span>Door</span> Solutions</span>
+        <span class="nav-logo-sub">Building Supply Distributor</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="nav-cta">Request a Quote</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="quote.html">Request a Quote</a>
+  </div>
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-hero-inner">
+        <div class="label label--light fade-up">About All Door Solutions</div>
+        <h1 class="heading-lg fade-up fade-up--d1">Southern Ontario's<br />Contractor-Focused<br />Supply Partner.</h1>
+        <p class="body-lg fade-up fade-up--d2">Over two decades supplying commercial, industrial and residential building products to the contractors, builders and construction companies who build this region.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMPANY OVERVIEW ───────────────────────────────── -->
+  <section class="about-overview">
+    <div class="container">
+      <div class="about-overview-grid">
+        <div class="about-overview-image">
+          <div class="about-overview-image-main" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="about-overview-image-accent">
+            <div class="about-overview-image-accent-num">25+</div>
+            <div class="about-overview-image-accent-label">Years Serving Ontario</div>
+          </div>
+        </div>
+        <div class="about-overview-text">
+          <div class="label">Company Overview</div>
+          <h2 class="heading-md">Built on a Simple Principle:<br />Serve the Trade Professionally.</h2>
+          <div class="rule"></div>
+          <p>All Door Solutions was established with a clear mandate: to provide the construction industry with a reliable, knowledgeable building supply partner who could perform at the pace of professional projects.</p>
+          <p>We are not a box store. We are not a catalogue website. We are a specialist distributor — one that understands spec requirements, project timelines and what happens on a jobsite when the wrong product shows up or the right one is delayed.</p>
+          <p>From single-family home builds to large-scale commercial and industrial developments, All Door Solutions has earned a reputation across Southern Ontario as the supplier contractors call first and rely on consistently.</p>
+          <a href="quote.html" class="btn btn-outline-dark btn-arrow" style="margin-top: 20px;">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHAT WE SUPPLY ─────────────────────────────────── -->
+  <section class="about-supply">
+    <div class="container">
+      <div class="about-supply-inner">
+        <div class="about-supply-left">
+          <div class="label">What We Supply</div>
+          <h2 class="heading-md">Six Categories.<br />One Supplier.</h2>
+          <div class="rule"></div>
+          <p>We've built our inventory around the product categories that matter most to active construction projects — eliminating the need to source from multiple vendors.</p>
+        </div>
+        <div class="about-supply-categories">
+          <div class="supply-cat">
+            <div class="supply-cat-icon">🏢</div>
+            <div class="supply-cat-name">Commercial Doors</div>
+            <p class="supply-cat-desc">Hollow metal, aluminum and fire-rated systems for commercial occupancies.</p>
+          </div>
+          <div class="supply-cat">
+            <div class="supply-cat-icon">🏠</div>
+            <div class="supply-cat-name">Residential Doors</div>
+            <p class="supply-cat-desc">Entry, interior and patio door systems for home builders and renovators.</p>
+          </div>
+          <div class="supply-cat">
+            <div class="supply-cat-icon">🏭</div>
+            <div class="supply-cat-name">Industrial Doors</div>
+            <p class="supply-cat-desc">Overhead, high-speed and cold storage solutions for industrial facilities.</p>
+          </div>
+          <div class="supply-cat">
+            <div class="supply-cat-icon">📐</div>
+            <div class="supply-cat-name">Frames & Bucks</div>
+            <p class="supply-cat-desc">Steel and wood frames knocked-down or welded to spec.</p>
+          </div>
+          <div class="supply-cat">
+            <div class="supply-cat-icon">🔩</div>
+            <div class="supply-cat-name">Door Hardware</div>
+            <p class="supply-cat-desc">Grade 1 locksets, closers, panic devices and hinges from leading manufacturers.</p>
+          </div>
+          <div class="supply-cat">
+            <div class="supply-cat-icon">🧱</div>
+            <div class="supply-cat-name">Building Materials</div>
+            <p class="supply-cat-desc">Framing, seals, sealants and ancillary materials to complete your install.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHO WE SERVE ───────────────────────────────────── -->
+  <section class="about-serve">
+    <div class="container">
+      <div class="about-serve-header">
+        <div class="label">Who We Serve</div>
+        <h2 class="heading-md">Built for Every Level of the Trade.</h2>
+        <div class="rule"></div>
+        <p class="body-md" style="font-size: 16px; color: var(--charcoal);">All Door Solutions serves clients across the full spectrum of construction — from individual tradespeople to regional construction companies managing multi-site portfolios.</p>
+      </div>
+      <div class="about-serve-grid">
+        <div class="serve-card">
+          <div class="serve-card-icon">🔨</div>
+          <div class="serve-card-title">General Contractors</div>
+          <p class="serve-card-desc">Full-service supply for commercial, residential and ICI projects. Volume pricing and project scheduling available.</p>
+        </div>
+        <div class="serve-card">
+          <div class="serve-card-icon">🏗️</div>
+          <div class="serve-card-title">Construction Companies</div>
+          <p class="serve-card-desc">Multi-trade construction firms managing complex builds rely on us for coordinated, on-schedule supply.</p>
+        </div>
+        <div class="serve-card">
+          <div class="serve-card-icon">🔧</div>
+          <div class="serve-card-title">Specialty Installers</div>
+          <p class="serve-card-desc">Door, hardware and framing installers who need spec-accurate supply and fast availability.</p>
+        </div>
+        <div class="serve-card">
+          <div class="serve-card-icon">🏡</div>
+          <div class="serve-card-title">Renovators & Homeowners</div>
+          <p class="serve-card-desc">Homeowners and renovation contractors sourcing quality residential building materials for specific project needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTRACTOR SERVICE ─────────────────────────────── -->
+  <section class="about-contractor">
+    <div class="container">
+      <div class="about-contractor-inner">
+        <div>
+          <div class="label">Contractor-Focused Service</div>
+          <h2 class="heading-md">How We Work With Your Team.</h2>
+          <div class="rule"></div>
+          <p>Every part of how we operate has been shaped by what contractors actually need: fast quotes, accurate orders, flexible delivery and a team that understands what's at stake when a project is running.</p>
+          <p>We don't make contractors wait three days for a quote or send them into a call centre. You speak with someone who knows products, can read a spec sheet and understands the difference between a 3070 and a 3080.</p>
+          <a href="contact.html" class="btn btn-outline-dark btn-arrow" style="margin-top: 28px;">Get in Touch</a>
+        </div>
+        <div class="contractor-commitments">
+          <div class="commitment-item">
+            <div class="commitment-num">01</div>
+            <div class="commitment-text">
+              <h4>24-Hour Quote Turnaround</h4>
+              <p>Send us your specs or drawings. We'll return a detailed quote within one business day, every time.</p>
+            </div>
+          </div>
+          <div class="commitment-item">
+            <div class="commitment-num">02</div>
+            <div class="commitment-text">
+              <h4>Spec-Accurate Ordering</h4>
+              <p>We work directly from your project specifications. No substitutions, no guesswork, no callbacks to clarify the obvious.</p>
+            </div>
+          </div>
+          <div class="commitment-item">
+            <div class="commitment-num">03</div>
+            <div class="commitment-text">
+              <h4>Project-Phase Scheduling</h4>
+              <p>Orders can be staged and delivered according to your project schedule — rough-in now, hardware at trim.</p>
+            </div>
+          </div>
+          <div class="commitment-item">
+            <div class="commitment-num">04</div>
+            <div class="commitment-text">
+              <h4>Pickup & Delivery Options</h4>
+              <p>Will-call pickup at our Burlington location or delivery to your jobsite across Southern Ontario.</p>
+            </div>
+          </div>
+          <div class="commitment-item">
+            <div class="commitment-num">05</div>
+            <div class="commitment-text">
+              <h4>Account Credit Available</h4>
+              <p>Established contractors and companies can apply for account credit and net terms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VALUES ─────────────────────────────────────────── -->
+  <section class="about-values">
+    <div class="container">
+      <div class="about-values-header">
+        <div class="label label--light">What We Stand For</div>
+        <h2 class="heading-md">Reliability. Knowledge. Speed.</h2>
+        <p>Three principles that define how All Door Solutions operates on every order, for every client, on every project.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-item-icon">🎯</div>
+          <h4>Reliability</h4>
+          <p>When we commit to a product, a price or a delivery date, we honour it. Our clients build schedules around our word.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-item-icon">📚</div>
+          <h4>Product Knowledge</h4>
+          <p>Our team knows the products. Codes, specifications, fire ratings, hardware functions — ask us anything and get a real answer.</p>
+        </div>
+        <div class="value-item">
+          <div class="value-item-icon">⚡</div>
+          <h4>Speed of Service</h4>
+          <p>In construction, time costs money. We move fast on quotes, orders and delivery so your project keeps moving forward.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────── -->
+  <section class="about-cta">
+    <div class="container">
+      <div class="about-cta-inner">
+        <div class="label" style="text-align: center; display: block;">Work With Us</div>
+        <h2 class="heading-md">Ready to Source Your Next Project?</h2>
+        <p>Tell us about your build and we'll show you what All Door Solutions can supply, price and deliver. No obligation, no pressure — just good product and fast service.</p>
+        <div class="about-cta-btns">
+          <a href="quote.html" class="btn btn-primary btn-arrow">Request a Quote</a>
+          <a href="contact.html" class="btn btn-outline-dark">Contact Our Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-name">All <span>Door</span> Solutions</div>
+          <div class="footer-brand-sub">Building Supply Distributor</div>
+          <p>Southern Ontario's leading distributor of commercial, industrial and residential building supplies. Serving contractors, builders and construction companies across the region.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="quote.html">Request a Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Products</div>
+          <ul class="footer-links">
+            <li><a href="products.html#commercial">Commercial Doors</a></li>
+            <li><a href="products.html#residential">Residential Doors</a></li>
+            <li><a href="products.html#industrial">Industrial Doors</a></li>
+            <li><a href="products.html#frames">Frames & Bucks</a></li>
+            <li><a href="products.html#hardware">Door Hardware</a></li>
+            <li><a href="products.html#materials">Building Materials</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <div class="footer-contact-item"><span class="icon">📞</span><a href="tel:+19051234567">(905) 123-4567</a></div>
+          <div class="footer-contact-item"><span class="icon">✉</span><a href="mailto:info@alldoorsolutions.ca">info@alldoorsolutions.ca</a></div>
+          <div class="footer-contact-item"><span class="icon">📍</span><span>123 Industrial Pkwy<br />Burlington, ON L7L 0A0</span></div>
+          <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon–Fri: 7:30am – 5:00pm</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 All Door Solutions. All rights reserved. Serving Southern Ontario.</p>
+        <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
